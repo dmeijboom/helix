@@ -110,7 +110,6 @@ let
       ./patches/inline-completion.patch
       ./patches/rounded-corners.patch
       ./patches/borderless-info-popup.patch
-      ./patches/lsp-completion-command.patch
     ];
 
     buildType = "release";
