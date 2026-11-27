@@ -90,16 +90,14 @@ index c61321f6f..16a5e17e5 100644
  
          if let Some((preview, range)) = self.get_preview(cx.editor) {
              let doc = match preview.document() {
-@@ -1168,7 +1170,8 @@ fn handle_event(&mut self, event: &Event, ctx: &mut Context) -> EventResult {
-     }
- 
+@@ -1184,6 +1186,7 @@ fn handle_event(&mut self, event: &Event, ctx: &mut Context) -> EventResult {
      fn cursor(&self, area: Rect, editor: &Editor) -> (Option<Position>, CursorKind) {
--        let block = Block::bordered();
-+        let block = Block::bordered()
-+            .border_type(BorderType::new(editor.config().rounded_corners));
-         // calculate the inner area inside the box
-         let inner = block.inner(area);
- 
+         let (picker_area, _) = self.layout(area);
+         let area = Block::bordered()
++            .border_type(BorderType::new(editor.config().rounded_corners))
+             .inner(picker_area)
+             .clip_left(1)
+             .with_height(1);
 diff --git a/helix-term/src/ui/popup.rs b/helix-term/src/ui/popup.rs
 index 1419eae6c..3afb648fd 100644
 --- a/helix-term/src/ui/popup.rs
