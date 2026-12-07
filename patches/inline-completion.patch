@@ -953,7 +953,7 @@ index 72aa97f9..a6945fd6 100644
 +    pub inline_completion_overlays: Vec<Overlay>,
 +
      path: Option<PathBuf>,
-     relative_path: OnceCell<Option<PathBuf>>,
+     relative_path: OnceLock<Option<PathBuf>>,
      /// Lazily-computed workspace root for this document (the ancestor that contains a `.git` /
 @@ -742,6 +812,8 @@ pub fn from(
              selections: HashMap::default(),

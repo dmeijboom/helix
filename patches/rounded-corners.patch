@@ -170,7 +170,7 @@ index e85f629eb..38c6a57d9 100644
          // | message             |
 @@ -90,9 +91,9 @@ fn render(&mut self, area: Rect, surface: &mut Surface, cx: &mut Context) {
          let text = cx.editor.theme.get("ui.text");
-         let message_box = area.with_height(message_height + 2);
+         let message_box = area.with_height(message_box_height);
          surface.clear_with(message_box, background.patch(text));
 -        BLOCK.render(message_box, surface);
          // Add horizontal padding so the message isn't too close to the border.
